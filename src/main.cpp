@@ -293,7 +293,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
 }
 
 void sendIRCommand(int command) {
-    IrSender.sendNEC(0x00, command, 2); // Send the command with 2 repeats
+    IrSender.sendNEC(0x00, command, 0); // Send the command with 0 repeats
     Serial.print("Sent IR command: ");
     Serial.println(command);
 }
