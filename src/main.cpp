@@ -85,6 +85,7 @@ void setup() {
   if (!oledReady) {
     Serial.println(F("SSD1306 initialization failed"));
   } else {
+    display.setRotation(1);
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
