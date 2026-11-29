@@ -90,7 +90,7 @@ void setup() {
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
     display.setCursor(0, 0);
-    display.println(F("Drawbridge Controller"));
+    display.println(F("Drawbridge Sensor"));
     display.display();
   }
 }
@@ -341,51 +341,29 @@ void sendIRCommand(int command) {
 }
 
 void oledDisplayStatus() {
-    display.clearDisplay();
-    display.setCursor(0, 0);
-    display.setTextSize(1);
-    display.setTextColor(SSD1306_WHITE);
+  display.clearDisplay();
+  display.setCursor(0, 0);
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
 
-    // Display the bridge mode
-    display.print("Mode: ");
-    if (bridgeMode == MANUAL) {
-        display.println("MANUAL");
-    } else {
-        display.println("AUTOMATIC");
-    }
+  // Display the bridge mode
+  //display.print("Mode: ");
+  //if (bridgeMode == MANUAL) {
+  //  display.println("MANUAL");
+  //} else {
+  //  display.println("AUTOMATIC");
+  //}
 
-    // Display the bridge state
-    display.print("Bridge: ");
-    if (bridgeIsOpen) {
-        display.println("OPEN");
-    } else {
-        display.println("CLOSED");
-    }
-
-    // Display the boat state
-    display.print("Boat: ");
-    switch (boatState) {
-        case NO_BOAT:
-            display.println("NO BOAT");
-            break;
-        case APPROACHING_FRONT:
-            display.println("APPROACHING FRONT");
-            break;
-        case APPROACHING_BACK:
-            display.println("APPROACHING BACK");
-            break;
-        case PASSING_FRONT:
-            display.println("PASSING FRONT");
-            break;
-        case PASSING_BACK:
-            display.println("PASSING BACK");
-            break;
-        case CLEARED:
-            display.println("CLEARED");
-            break;
-    }
-
-    // Update the OLED display
-    display.display();
+  // Display the bridge state
+  display.print("Bridge: ");
+  if (bridgeIsOpen) {
+     display.println("OPEN");
+     display.println("GO");
+  } else {
+      display.println("CLOSED");
+      display.println("STOP");
+  }
+  // Update the OLED display
+  display.display();
 }
 
