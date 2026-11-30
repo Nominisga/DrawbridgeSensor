@@ -169,8 +169,8 @@ bool checkButton() {
 
             longPressHandled = true;
 
-            Serial.print("Bridge mode changed to: ");
-            Serial.println(bridgeMode == MANUAL ? "MANUAL" : "AUTOMATIC");
+            Serial.print(F("Bridge mode changed to: "));
+            Serial.println(bridgeMode == MANUAL ? F("MANUAL") : F("AUTOMATIC"));
         }
     }
 
