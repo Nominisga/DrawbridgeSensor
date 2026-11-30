@@ -252,10 +252,10 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       bridgeIsOpen = !bridgeIsOpen;
       if (bridgeIsOpen) {
         sendIRCommand(openCommand); // Command to open the bridge
-        Serial.println("Bridge opened via button press");
+        Serial.println(F("Bridge opened via button press"));
       } else {
         sendIRCommand(closeCommand); // Command to close the bridge
-        Serial.println("Bridge closed via button press");
+        Serial.println(F("Bridge closed via button press"));
       }
     }
     return; // Exit the function to avoid processing boat detection in manual mode
@@ -268,14 +268,14 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       if (frontDetected)
       {
         boatState = APPROACHING_FRONT;
-        Serial.println("Boat approaching from front");
+        Serial.println(F("Boat approaching from front"));
         bridgeIsOpen = true;
         sendIRCommand(openCommand); // Command to open the bridge
       }
       else if (backDetected)
       {
         boatState = APPROACHING_BACK;
-        Serial.println("Boat approaching from back");
+        Serial.println(F("Boat approaching from back"));
         bridgeIsOpen = true;
         sendIRCommand(openCommand); // Command to open the bridge
       }
@@ -285,7 +285,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       if (!frontDetected)
       {
         boatState = PASSING_FRONT;
-        Serial.println("Boat passing from front");
+        Serial.println(F("Boat passing from front"));
       }
     }
     else if (boatState == APPROACHING_BACK)
@@ -293,7 +293,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       if (!backDetected)
       {
         boatState = PASSING_BACK;
-        Serial.println("Boat passing from back");
+        Serial.println(F("Boat passing from back"));
       }
     }
     else if (boatState == PASSING_FRONT)
@@ -301,7 +301,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       if (backDetected)
       {
         boatState = CLEARED;
-        Serial.println("Boat cleared from front");
+        Serial.println(F("Boat cleared from front"));
       }
     }
     else if (boatState == PASSING_BACK)
@@ -309,7 +309,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       if (frontDetected)
       {
         boatState = CLEARED;
-        Serial.println("Boat cleared from back");
+        Serial.println(F("Boat cleared from back"));
       }
     }
     else if (boatState == CLEARED)
@@ -324,7 +324,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
       }
       else if (millis() - clearTime >= clearDelay)
       {
-        Serial.println("Boat cleared the area, closing bridge");
+        Serial.println(F("Boat cleared the area, closing bridge"));
         bridgeIsOpen = false;
         clearTime = 0; // Reset the clear timer
         sendIRCommand(closeCommand); // Command to close the bridge
@@ -336,7 +336,7 @@ void updateBridge(bool buttonPressed, bool frontDetected, bool backDetected) {
 
 void sendIRCommand(int command) {
     IrSender.sendNEC(0x00, command, 0); // Send the command with 0 repeats
-    Serial.print("Sent IR command: ");
+    Serial.print(F("Sent IR command: "));
     Serial.println(command);
 }
 
@@ -347,21 +347,21 @@ void oledDisplayStatus() {
   display.setTextColor(SSD1306_WHITE);
 
   // Display the bridge mode
-  //display.print("Mode: ");
+  //display.print(F("Mode: "));
   //if (bridgeMode == MANUAL) {
-  //  display.println("MANUAL");
+  //  display.println(F("MANUAL"));
   //} else {
-  //  display.println("AUTOMATIC");
+  //  display.println(F("AUTOMATIC"));
   //}
 
   // Display the bridge state
-  display.print("Bridge: ");
+  display.print(F("Bridge: "));
   if (bridgeIsOpen) {
-     display.println("OPEN");
-     display.println("GO");
+     display.println(F("OPEN"));
+     display.println(F("GO"));
   } else {
-      display.println("CLOSED");
-      display.println("STOP");
+      display.println(F("CLOSED"));
+      display.println(F("STOP"));
   }
   // Update the OLED display
   display.display();
